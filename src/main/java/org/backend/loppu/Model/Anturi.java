@@ -12,7 +12,6 @@ public class Anturi {
 
     private boolean status;
     private String name;
-    private String block;
 
 //    Getters and setters
     public void setId(Long id) {
@@ -30,12 +29,6 @@ public class Anturi {
         return s;
     }
 
-    public void setBlock(String block) {
-        this.block = block;
-    }
-    public String getBlock() {
-        return block;
-    }
 
     public void setStatus(boolean status) {
         this.status = status;
@@ -43,4 +36,5 @@ public class Anturi {
     public boolean getStatus() {
         return status;
     }
+
 }

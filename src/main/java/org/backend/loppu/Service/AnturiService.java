@@ -27,9 +27,6 @@ public class AnturiService {
         return new ArrayList<>(anturiRepo.findAll());
     }
 
-    public List<Anturi> GetAllFromBlock(String block) {
-        return anturiRepo.findAllByBlock(block);
-    }
 
     public List<Anturi> GetAllByStatus(Boolean status) {
         return anturiRepo.findAllByStatus(status);
@@ -51,12 +48,5 @@ public class AnturiService {
         return anturi;
     }
 
-    public Anturi updateAnturiBlock(Long id, String newBlock) {
-        Anturi anturi = getAnturiById(id);
 
-        anturi.setBlock(newBlock);
-        anturiRepo.save(anturi);
-        return anturi;
-
-    }
 }

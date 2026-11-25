@@ -22,10 +22,6 @@ public class AnturiController {
         return anturiService.findAll();
     }
 
-    @GetMapping("/block/{block}")
-    public List<Anturi> GetAllFromBlock(@PathVariable String block) {
-        return anturiService.GetAllFromBlock(block);
-    }
 
     @GetMapping("/status/{status}")
     public List<Anturi> GetAllByStatus(@PathVariable Boolean status) {
@@ -40,10 +36,6 @@ public class AnturiController {
     @PostMapping({"/{id}/status"})
     public Anturi updateAnturiStatus(@PathVariable Long id) {
         return anturiService.updateAnturiStatus(id);
-    }
-    @PostMapping("/{id}/block")
-    public Anturi updateAnturiBlock(@PathVariable Long id, @RequestBody String newBlock) {
-        return anturiService.updateAnturiBlock(id, newBlock);
     }
 
 

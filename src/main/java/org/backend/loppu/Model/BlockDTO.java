@@ -4,12 +4,13 @@ import java.util.List;
 
 public class BlockDTO {
     private String name;
-    private List<Anturi> anturiList;
+    private List<AnturiDTO> anturiList;
+    private Long id;
 
 
-    public BlockDTO(
-            String name, List<Anturi> anturiList) {
+    public BlockDTO(String name, Long id, List<AnturiDTO> anturiList ) {
         this.name = name;
+        this.id = id;
         this.anturiList = anturiList;
     }
 
@@ -20,11 +21,11 @@ public class BlockDTO {
     public void setName(String name) {
         this.name = name;
     }
-    public List<Anturi> getAnturiList() {
+    public List<AnturiDTO> getAnturiList() {
         return anturiList;
     }
-    public void setAnturiList(List<Anturi> anturiList) {
-        this.anturiList = anturiList;
+    public Long getId() {
+        return id;
     }
 }
 

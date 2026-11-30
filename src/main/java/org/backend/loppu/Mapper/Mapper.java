@@ -29,6 +29,7 @@ public class Mapper {
     public BlockDTO blockToDTO(Block block) {
         return new BlockDTO(
                 block.getName(),
+                block.getId(),
                 block.getAnturiList().stream().map(this::anturiToDTO).toList()
         );
 
@@ -37,7 +38,6 @@ public class Mapper {
     public Block DTOtoBlock(BlockDTO blockDTO) {
         Block block = new Block();
         block.setName(blockDTO.getName());
-        block.setAnturiList(blockDTO.getAnturiList().stream().map(this::DTOtoAnturi).toList());
         return block;
     }
 

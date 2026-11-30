@@ -1,6 +1,8 @@
 package org.backend.loppu.Controller;
 
+import org.backend.loppu.Mapper.Mapper;
 import org.backend.loppu.Model.Anturi;
+import org.backend.loppu.Model.AnturiDTO;
 import org.backend.loppu.Service.AnturiService;
 import org.springframework.web.bind.annotation.*;
 
@@ -12,9 +14,11 @@ public class AnturiController {
 
 
     private final AnturiService anturiService;
+    private final Mapper mapper;
 
-    public AnturiController(AnturiService anturiService) {
+    public AnturiController(AnturiService anturiService, Mapper mapper) {
         this.anturiService = anturiService;
+        this.mapper = mapper;
     }
 
     @GetMapping
@@ -29,8 +33,12 @@ public class AnturiController {
     }
 
     @PostMapping
-    public Anturi addNewAnturi(@RequestBody Anturi anturi) {
-        return anturiService.addNewAnturi(anturi);
+    public AnturiDTO addNewAnturi(@RequestBody AnturiDTO anturiDTO) {
+        Anturi anturi = mapper.DTOtoAnturi(anturiDTO);
+        Anturi saved = anturiService.addNewAnturi(anturi);
+
+        return mapper.anturiToDTO(saved);
+
     }
 
     @PostMapping({"/{id}/status"})

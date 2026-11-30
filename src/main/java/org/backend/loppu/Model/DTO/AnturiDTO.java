@@ -1,4 +1,4 @@
-package org.backend.loppu.Model;
+package org.backend.loppu.Model.DTO;
 
 public class AnturiDTO {
     private String name;

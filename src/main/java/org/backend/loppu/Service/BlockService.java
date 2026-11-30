@@ -1,7 +1,7 @@
 package org.backend.loppu.Service;
 
-import org.backend.loppu.Model.Anturi;
-import org.backend.loppu.Model.Block;
+import org.backend.loppu.Model.Entity.Anturi;
+import org.backend.loppu.Model.Entity.Block;
 import org.backend.loppu.Repository.BlockRepo;
 import org.springframework.stereotype.Service;
 

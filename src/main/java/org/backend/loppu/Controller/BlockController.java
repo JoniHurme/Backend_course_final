@@ -1,9 +1,9 @@
 package org.backend.loppu.Controller;
 
 import org.backend.loppu.Mapper.Mapper;
-import org.backend.loppu.Model.AnturiDTO;
-import org.backend.loppu.Model.Block;
-import org.backend.loppu.Model.BlockDTO;
+import org.backend.loppu.Model.DTO.AnturiDTO;
+import org.backend.loppu.Model.Entity.Block;
+import org.backend.loppu.Model.DTO.BlockDTO;
 import org.backend.loppu.Service.BlockService;
 import org.springframework.web.bind.annotation.*;
 

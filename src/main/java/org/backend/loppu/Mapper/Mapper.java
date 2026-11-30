@@ -1,9 +1,9 @@
 package org.backend.loppu.Mapper;
 
-import org.backend.loppu.Model.Anturi;
-import org.backend.loppu.Model.AnturiDTO;
-import org.backend.loppu.Model.Block;
-import org.backend.loppu.Model.BlockDTO;
+import org.backend.loppu.Model.Entity.Anturi;
+import org.backend.loppu.Model.DTO.AnturiDTO;
+import org.backend.loppu.Model.Entity.Block;
+import org.backend.loppu.Model.DTO.BlockDTO;
 import org.springframework.stereotype.Component;
 
 @Component

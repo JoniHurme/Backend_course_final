@@ -1,8 +1,8 @@
 package org.backend.loppu.Controller;
 
 import org.backend.loppu.Mapper.Mapper;
-import org.backend.loppu.Model.Anturi;
-import org.backend.loppu.Model.AnturiDTO;
+import org.backend.loppu.Model.Entity.Anturi;
+import org.backend.loppu.Model.DTO.AnturiDTO;
 import org.backend.loppu.Service.AnturiService;
 import org.springframework.web.bind.annotation.*;
 

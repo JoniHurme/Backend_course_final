@@ -27,7 +27,7 @@ public class AnturiController {
     }
 
 
-    @GetMapping("/status/{status}")
+    @GetMapping("/{status}")
     public List<Anturi> GetAllByStatus(@PathVariable Boolean status) {
         return anturiService.GetAllByStatus(status);
     }

@@ -20,7 +20,7 @@ public class TemperatureController {
         this.mapper = mapper;
     }
 
-    @PostMapping("/add")
+    @PostMapping
     public TemperatureDTO addTemp(@RequestBody TemperatureDTO temperatureDTO) {
 
         Temperature temperature = mapper.DTOtoTemp(temperatureDTO);
@@ -29,7 +29,7 @@ public class TemperatureController {
 
     }
 
-    @GetMapping("/temps")
+    @GetMapping
     public List<TemperatureDTO> getTemps() {
 
         return temperatureService.getTemps().stream().map(mapper::tempToDTO).toList();

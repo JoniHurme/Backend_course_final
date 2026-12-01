@@ -21,7 +21,7 @@ public class BlockController {
         this.mapper = mapper;
     }
 
-    @GetMapping("/blocks")
+    @GetMapping
     public List<BlockDTO> getAllBlocks() {
 
         return blockService.getAllBlocks().stream().map(mapper::blockToDTO).toList();
@@ -33,7 +33,7 @@ public class BlockController {
         return blockService.getBlockAnturi(id).stream().map(mapper::anturiToDTO).toList();
     }
 
-    @PostMapping("/add/block")
+    @PostMapping
     public BlockDTO addBlock(@RequestBody BlockDTO blockDTO) {
 
 //        Convert blockDTO to block before sending it to the service layer.

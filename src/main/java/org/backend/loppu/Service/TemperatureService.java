@@ -28,4 +28,8 @@ public class TemperatureService {
 
         return temperatureRepo.save(temperature);
     }
+
+    public void deleteRecord(Long id) {
+        temperatureRepo.deleteById(id);
+    }
 }

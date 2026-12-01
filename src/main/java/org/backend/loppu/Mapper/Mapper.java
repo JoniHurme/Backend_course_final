@@ -55,7 +55,8 @@ public class Mapper {
         return new TemperatureDTO(
                 temperature.getAnturi().getId(),
                 temperature.getTemperature(),
-                temperature.getTimeStamp()
+                temperature.getTimeStamp(),
+                temperature.getId()
         );
     }
 

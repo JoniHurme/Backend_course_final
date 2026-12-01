@@ -1,9 +1,11 @@
 package org.backend.loppu.Mapper;
 
+import org.backend.loppu.Model.DTO.TemperatureDTO;
 import org.backend.loppu.Model.Entity.Anturi;
 import org.backend.loppu.Model.DTO.AnturiDTO;
 import org.backend.loppu.Model.Entity.Block;
 import org.backend.loppu.Model.DTO.BlockDTO;
+import org.backend.loppu.Model.Entity.Temperature;
 import org.springframework.stereotype.Component;
 
 @Component
@@ -40,5 +42,23 @@ public class Mapper {
         block.setName(blockDTO.getName());
         return block;
     }
+
+//    Temperature stuff
+    public Temperature DTOtoTemp(TemperatureDTO temperatureDTO) {
+        Temperature temperature = new Temperature();
+        temperature.setTemperature(temperatureDTO.getTemperature());
+        temperature.setTimeStamp(temperatureDTO.getTimeStamp());
+        return temperature;
+    }
+
+    public TemperatureDTO tempToDTO(Temperature temperature) {
+        return new TemperatureDTO(
+                temperature.getAnturi().getId(),
+                temperature.getTemperature(),
+                temperature.getTimeStamp()
+        );
+    }
+
+
 
 }

@@ -1,7 +1,11 @@
 package org.backend.loppu.Service;
 
+import org.backend.loppu.Mapper.Mapper;
+import org.backend.loppu.Model.DTO.AnturiWithTempDTO;
 import org.backend.loppu.Model.Entity.Anturi;
+import org.backend.loppu.Model.Entity.Temperature;
 import org.backend.loppu.Repository.AnturiRepo;
+import org.backend.loppu.Repository.TemperatureRepo;
 import org.springframework.stereotype.Service;
 
 import java.util.ArrayList;
@@ -11,9 +15,13 @@ import java.util.List;
 public class AnturiService {
 
     private final AnturiRepo anturiRepo;
+    private final TemperatureRepo temperatureRepo;
+    private final Mapper mapper;
 
-    public AnturiService(AnturiRepo anturiRepo) {
+    public AnturiService(AnturiRepo anturiRepo, TemperatureRepo temperatureRepo, Mapper mapper) {
         this.anturiRepo = anturiRepo;
+        this.temperatureRepo = temperatureRepo;
+        this.mapper = mapper;
     }
 
 
@@ -49,4 +57,18 @@ public class AnturiService {
     }
 
 
+//    A function to get the specific anturi and the temperature readings from the same anturi. Then smashing them together in one DTO.
+    public AnturiWithTempDTO getAnturiTemp(Long id) {
+
+        Anturi anturi = getAnturiById(id);
+        List<Temperature> temperatureList = temperatureRepo.findByAnturi_IdOrderByTimeStamp(id);
+
+//        Take the list and stream through it keeping only the latest result.
+        Temperature temperature = temperatureList.stream().reduce((first, last) -> last).get();
+
+
+        return mapper.anturiWithTempDTO(anturi, temperature);
+
+
+    }
 }

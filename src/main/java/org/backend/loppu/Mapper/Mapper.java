@@ -1,5 +1,6 @@
 package org.backend.loppu.Mapper;
 
+import org.backend.loppu.Model.DTO.AnturiWithTempDTO;
 import org.backend.loppu.Model.DTO.TemperatureDTO;
 import org.backend.loppu.Model.Entity.Anturi;
 import org.backend.loppu.Model.DTO.AnturiDTO;
@@ -58,6 +59,18 @@ public class Mapper {
                 temperature.getTimeStamp(),
                 temperature.getId()
         );
+    }
+
+
+    public AnturiWithTempDTO anturiWithTempDTO(Anturi anturi, Temperature temperature) {
+
+        return new AnturiWithTempDTO(
+                anturi.getName(),
+                anturi.getStatus(),
+                temperature.getTemperature(),
+                temperature.getTimeStamp()
+        );
+
     }
 
 

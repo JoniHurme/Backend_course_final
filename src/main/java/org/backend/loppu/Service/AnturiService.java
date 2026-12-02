@@ -2,9 +2,12 @@ package org.backend.loppu.Service;
 
 import org.backend.loppu.Mapper.Mapper;
 import org.backend.loppu.Model.DTO.AnturiWithTempDTO;
+import org.backend.loppu.Model.DTO.AnturiWithTempListDTO;
 import org.backend.loppu.Model.Entity.Anturi;
+import org.backend.loppu.Model.Entity.Block;
 import org.backend.loppu.Model.Entity.Temperature;
 import org.backend.loppu.Repository.AnturiRepo;
+import org.backend.loppu.Repository.BlockRepo;
 import org.backend.loppu.Repository.TemperatureRepo;
 import org.springframework.stereotype.Service;
 
@@ -16,11 +19,13 @@ public class AnturiService {
 
     private final AnturiRepo anturiRepo;
     private final TemperatureRepo temperatureRepo;
+    private final BlockRepo blockRepo;
     private final Mapper mapper;
 
-    public AnturiService(AnturiRepo anturiRepo, TemperatureRepo temperatureRepo, Mapper mapper) {
+    public AnturiService(AnturiRepo anturiRepo, TemperatureRepo temperatureRepo, BlockRepo blockRepo, Mapper mapper) {
         this.anturiRepo = anturiRepo;
         this.temperatureRepo = temperatureRepo;
+        this.blockRepo = blockRepo;
         this.mapper = mapper;
     }
 
@@ -68,7 +73,17 @@ public class AnturiService {
 
 
         return mapper.anturiWithTempDTO(anturi, temperature);
-
-
     }
+
+    public AnturiWithTempListDTO getAnturiTemps(Long id) {
+
+        Anturi anturi = getAnturiById(id);
+
+//        Get the block name from the block repo.
+        Block block = blockRepo.findByAnturiList_id(anturi.getId());
+        List<Temperature> temperatureList = temperatureRepo.findByAnturi_IdOrderByTimeStamp(anturi.getId());
+
+        return mapper.anturiWithTempListDTO(anturi, block, temperatureList);
+    }
+
 }

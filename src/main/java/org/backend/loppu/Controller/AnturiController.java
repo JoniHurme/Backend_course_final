@@ -2,6 +2,7 @@ package org.backend.loppu.Controller;
 
 import org.backend.loppu.Mapper.Mapper;
 import org.backend.loppu.Model.DTO.AnturiWithTempDTO;
+import org.backend.loppu.Model.DTO.AnturiWithTempListDTO;
 import org.backend.loppu.Model.Entity.Anturi;
 import org.backend.loppu.Model.DTO.AnturiDTO;
 import org.backend.loppu.Service.AnturiService;
@@ -50,6 +51,11 @@ public class AnturiController {
     @GetMapping("/{id}/temp")
     public AnturiWithTempDTO getAnturiTemp(@PathVariable Long id) {
         return anturiService.getAnturiTemp(id);
+    }
+
+    @GetMapping("/{id}")
+    public AnturiWithTempListDTO getAnturiTempList(@PathVariable Long id) {
+        return anturiService.getAnturiTemps(id);
     }
 
 

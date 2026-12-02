@@ -53,7 +53,7 @@ public class AnturiController {
         return anturiService.getAnturiTemp(id);
     }
 
-    @GetMapping("/{id}")
+    @GetMapping("/{id}/temperatures")
     public AnturiWithTempListDTO getAnturiTempList(@PathVariable Long id) {
         return anturiService.getAnturiTemps(id);
     }

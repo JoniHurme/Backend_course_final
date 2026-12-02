@@ -6,6 +6,8 @@ import org.springframework.data.jpa.repository.JpaRepository;
 import java.util.List;
 
 public interface TemperatureRepo extends JpaRepository<Temperature, Long> {
-    List<Temperature> findByAnturi_IdOrderByTimeStamp(Long anturiId);
+    List<Temperature> findByAnturi_IdOrderByTimeStampAsc(Long anturiId);
+
+    List<Temperature> findByAnturi_IdOrderByTimeStampDesc(Long anturiId);
 
 }

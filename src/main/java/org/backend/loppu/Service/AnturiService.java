@@ -66,7 +66,7 @@ public class AnturiService {
     public AnturiWithTempDTO getAnturiTemp(Long id) {
 
         Anturi anturi = getAnturiById(id);
-        List<Temperature> temperatureList = temperatureRepo.findByAnturi_IdOrderByTimeStamp(id);
+        List<Temperature> temperatureList = temperatureRepo.findByAnturi_IdOrderByTimeStampAsc(id);
 
 //        Take the list and stream through it keeping only the latest result.
         Temperature temperature = temperatureList.stream().reduce((first, last) -> last).get();
@@ -81,9 +81,9 @@ public class AnturiService {
 
 //        Get the block name from the block repo.
         Block block = blockRepo.findByAnturiList_id(anturi.getId());
-        List<Temperature> temperatureList = temperatureRepo.findByAnturi_IdOrderByTimeStamp(anturi.getId());
+        List<Temperature> temperatureList = temperatureRepo.findByAnturi_IdOrderByTimeStampDesc(anturi.getId());
 
-        return mapper.anturiWithTempListDTO(anturi, block, temperatureList);
+        return mapper.anturiWithTempListDTO(anturi, block, temperatureList.stream().limit(10).toList());
     }
 
 }

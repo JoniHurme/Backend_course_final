@@ -2,10 +2,12 @@ package org.backend.loppu.Mapper;
 
 import org.backend.loppu.Model.DTO.*;
 import org.backend.loppu.Model.Entity.Anturi;
+import org.backend.loppu.Model.Entity.AnturiStatusChange;
 import org.backend.loppu.Model.Entity.Block;
 import org.backend.loppu.Model.Entity.Temperature;
 import org.springframework.stereotype.Component;
 
+import java.time.LocalDateTime;
 import java.util.List;
 
 @Component
@@ -80,6 +82,15 @@ public class Mapper {
                 temperature.stream().map(this::tempToDTO).toList()
         );
     }
+
+    public StatusChangeDTO statusChangeDTO(AnturiStatusChange anturiStatusChange) {
+        return new StatusChangeDTO(
+                anturiStatusChange.getAnturi().getName(),
+                anturiStatusChange.isStatusChange(),
+                anturiStatusChange.getTimeStamp()
+        );
+    }
+
 
 
 

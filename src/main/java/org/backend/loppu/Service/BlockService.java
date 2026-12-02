@@ -1,5 +1,6 @@
 package org.backend.loppu.Service;
 
+import org.backend.loppu.Model.DTO.AnturiWithTempDTO;
 import org.backend.loppu.Model.Entity.Anturi;
 import org.backend.loppu.Model.Entity.Block;
 import org.backend.loppu.Repository.BlockRepo;
@@ -45,11 +46,16 @@ public class BlockService {
         return block;
     }
 
-    public List<Anturi> getBlockAnturi(Long id) {
+    public List<AnturiWithTempDTO> getBlockAnturit(Long id) {
 
+//        Same as before
         Block block = getBlockById(id);
-        List<Anturi> list = block.getAnturiList();
+        List<Anturi> anturiList = block.getAnturiList();
 
-        return list;
+//        Stream the list into a new list mapping the anturi and the temperatures into the dto in the list.
+        List<AnturiWithTempDTO> resultList = anturiList.stream().
+                map(anturi -> anturiService.getAnturiTemp(anturi.getId())).toList();
+
+        return resultList;
     }
 }

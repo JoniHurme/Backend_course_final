@@ -1,7 +1,7 @@
 package org.backend.loppu.Controller;
 
 import org.backend.loppu.Mapper.Mapper;
-import org.backend.loppu.Model.DTO.AnturiDTO;
+import org.backend.loppu.Model.DTO.AnturiWithTempDTO;
 import org.backend.loppu.Model.Entity.Block;
 import org.backend.loppu.Model.DTO.BlockDTO;
 import org.backend.loppu.Service.BlockService;
@@ -27,12 +27,6 @@ public class BlockController {
         return blockService.getAllBlocks().stream().map(mapper::blockToDTO).toList();
     }
 
-    @GetMapping("/{id}/anturit")
-    public List<AnturiDTO> listAnturi(@PathVariable Long id) {
-
-        return blockService.getBlockAnturi(id).stream().map(mapper::anturiToDTO).toList();
-    }
-
     @PostMapping
     public BlockDTO addBlock(@RequestBody BlockDTO blockDTO) {
 
@@ -53,6 +47,10 @@ public class BlockController {
     }
 
 
+    @GetMapping("/{id}/anturit")
+    public List<AnturiWithTempDTO> listAnturit(@PathVariable Long id) {
+        return blockService.getBlockAnturit(id);
+    }
 
 
 

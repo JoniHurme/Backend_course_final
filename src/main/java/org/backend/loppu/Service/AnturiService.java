@@ -22,11 +22,14 @@ public class AnturiService {
     private final BlockRepo blockRepo;
     private final Mapper mapper;
 
-    public AnturiService(AnturiRepo anturiRepo, TemperatureRepo temperatureRepo, BlockRepo blockRepo, Mapper mapper) {
+    private final AnturiStatusChangeService anturiStatusChangeService;
+
+    public AnturiService(AnturiRepo anturiRepo, TemperatureRepo temperatureRepo, BlockRepo blockRepo, Mapper mapper, AnturiStatusChangeService anturiStatusChangeService) {
         this.anturiRepo = anturiRepo;
         this.temperatureRepo = temperatureRepo;
         this.blockRepo = blockRepo;
         this.mapper = mapper;
+        this.anturiStatusChangeService = anturiStatusChangeService;
     }
 
 
@@ -56,6 +59,8 @@ public class AnturiService {
 
 //        IDE suggested simplified if else statement. Looks quite funky.
         anturi.setStatus(!anturi.getStatus());
+
+        anturiStatusChangeService.logStatusChange(anturi);
 
         anturiRepo.save(anturi);
         return anturi;

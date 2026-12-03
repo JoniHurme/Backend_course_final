@@ -32,7 +32,7 @@ public class AnturiController {
 
     @GetMapping("/{status}")
     public List<AnturiDTO> getAllByStatus(@PathVariable Boolean status) {
-        return anturiService.GetAllByStatus(status);
+        return anturiService.getAllByStatus(status);
     }
 
     @PostMapping({"/{id}/status"})

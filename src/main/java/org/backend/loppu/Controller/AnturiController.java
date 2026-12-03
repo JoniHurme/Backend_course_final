@@ -35,15 +35,6 @@ public class AnturiController {
         return anturiService.GetAllByStatus(status);
     }
 
-    @PostMapping
-    public AnturiDTO addNewAnturi(@RequestBody AnturiDTO anturiDTO) {
-        Anturi anturi = mapper.DTOtoAnturi(anturiDTO);
-        Anturi saved = anturiService.addNewAnturi(anturi);
-
-        return mapper.anturiToDTO(saved);
-
-    }
-
     @PostMapping({"/{id}/status"})
     public Anturi updateAnturiStatus(@PathVariable Long id) {
         return anturiService.updateAnturiStatus(id);

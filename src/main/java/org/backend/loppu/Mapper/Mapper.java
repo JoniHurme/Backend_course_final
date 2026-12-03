@@ -71,8 +71,18 @@ public class Mapper {
                 temperature.getTemperature(),
                 temperature.getTimeStamp()
         );
-
     }
+
+//    Another constructor with 0 for temperature and null for timestamp.
+    public AnturiWithTempDTO anturiWithTempDTO(Anturi anturi) {
+        return new AnturiWithTempDTO(
+                anturi.getName(),
+                anturi.getStatus(),
+                0,
+                null
+        );
+    }
+
 
     public AnturiWithTempListDTO anturiWithTempListDTO(Anturi anturi, Block block, List<Temperature> temperature) {
         return new AnturiWithTempListDTO(

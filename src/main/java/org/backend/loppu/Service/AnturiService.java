@@ -74,6 +74,11 @@ public class AnturiService {
         Anturi anturi = getAnturiById(id);
         List<Temperature> temperatureList = temperatureRepo.findByAnturi_IdOrderByTimeStampAsc(id);
 
+//        Check if the temperatureList is empty and return the wanted DTO but with 0 as the temperature reading and null timestamp.
+        if (temperatureList.isEmpty()) {
+            return mapper.anturiWithTempDTO(anturi);
+        }
+
 //        Take the list and stream through it keeping only the latest result.
         Temperature temperature = temperatureList.stream().reduce((first, last) -> last).get();
 

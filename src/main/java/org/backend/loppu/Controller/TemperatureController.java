@@ -1,5 +1,6 @@
 package org.backend.loppu.Controller;
 
+import org.apache.coyote.BadRequestException;
 import org.backend.loppu.Mapper.Mapper;
 import org.backend.loppu.Model.DTO.TemperatureDTO;
 import org.backend.loppu.Model.Entity.Temperature;
@@ -21,7 +22,7 @@ public class TemperatureController {
     }
 
     @PostMapping
-    public TemperatureDTO addTemp(@RequestBody TemperatureDTO temperatureDTO) {
+    public TemperatureDTO addTemp(@RequestBody TemperatureDTO temperatureDTO) throws BadRequestException {
 
         Temperature temperature = mapper.DTOtoTemp(temperatureDTO);
         Temperature saved = temperatureService.saveTemp(temperature, temperatureDTO.getAnturiID());

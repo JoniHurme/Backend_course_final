@@ -53,9 +53,7 @@ public class BlockService {
         List<Anturi> anturiList = block.getAnturiList();
 
 //        Stream the list into a new list mapping the anturi and the temperatures into the dto in the list.
-        List<AnturiWithTempDTO> resultList = anturiList.stream().
-                map(anturi -> anturiService.getAnturiTemp(anturi.getId())).toList();
 
-        return resultList;
+        return anturiList.stream().map(anturi -> anturiService.getAnturiTemp(anturi.getId())).toList();
     }
 }

@@ -34,6 +34,10 @@ public class AnturiService {
         this.anturiStatusChangeService = anturiStatusChangeService;
     }
 
+    public Block getBlockName(Long id) {
+        return blockRepo.findByAnturiList_id(id);
+    }
+
 
     public Anturi getAnturiById(Long id) {
         return anturiRepo.findById(id).orElseThrow(() -> new IllegalArgumentException("Anturia ei ole" + id));
@@ -48,7 +52,7 @@ public class AnturiService {
 
         for (Anturi anturi : anturiList) {
 
-            Block block = blockRepo.findByAnturiList_id(anturi.getId());
+            Block block = getBlockName(anturi.getId());
             anturiDTOList.add(mapper.anturiToDTO(anturi, block));
         }
 
@@ -56,8 +60,17 @@ public class AnturiService {
     }
 
 
-    public List<Anturi> GetAllByStatus(Boolean status) {
-        return anturiRepo.findAllByStatus(status);
+    public List<AnturiDTO> getAllByStatus(Boolean status) {
+
+        List<Anturi> anturiList = anturiRepo.findAllByStatus(status);
+        List<AnturiDTO> anturiDTOList = new ArrayList<>();
+
+        for (Anturi anturi : anturiList) {
+            Block block = getBlockName(anturi.getId());
+            anturiDTOList.add(mapper.anturiToDTO(anturi, block));
+        }
+
+        return anturiDTOList;
     }
 
 //    POST

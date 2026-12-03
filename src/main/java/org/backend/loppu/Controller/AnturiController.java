@@ -25,13 +25,13 @@ public class AnturiController {
     }
 
     @GetMapping
-    public List<AnturiDTO> GetAll() {
+    public List<AnturiDTO> getAll() {
         return anturiService.findAll();
     }
 
 
     @GetMapping("/{status}")
-    public List<Anturi> GetAllByStatus(@PathVariable Boolean status) {
+    public List<AnturiDTO> getAllByStatus(@PathVariable Boolean status) {
         return anturiService.GetAllByStatus(status);
     }
 

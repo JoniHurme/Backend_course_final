@@ -31,7 +31,7 @@ public class AnturiStatusChangeService {
 
         anturiStatusChange.setAnturi(anturi);
         anturiStatusChange.setStatusChange(anturi.getStatus());
-        anturiStatusChange.setTimeStamp(anturiStatusChange.getTimeStamp());
+        anturiStatusChange.setTimeStamp(LocalDateTime.now());
 
         return anturiStatusChangeRepo.save(anturiStatusChange);
     }

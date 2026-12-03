@@ -5,6 +5,9 @@ public class AnturiDTO {
     private String block;
     private boolean status;
 
+    public AnturiDTO() {
+
+    }
 
     public AnturiDTO(String name, boolean status) {
         this.name = name;

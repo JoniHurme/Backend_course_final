@@ -22,6 +22,14 @@ public class Mapper {
         );
     }
 
+    public AnturiDTO anturiToDTO(Anturi anturi, Block block) {
+        return new AnturiDTO(
+                anturi.getName(),
+                block.getName(),
+                anturi.getStatus()
+        );
+    }
+
     public Anturi DTOtoAnturi(AnturiDTO anturiDTO) {
         Anturi anturi = new Anturi();
         anturi.setName(anturiDTO.getName());

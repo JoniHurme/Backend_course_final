@@ -29,7 +29,7 @@ public class BlockController {
     }
 
     @PostMapping
-    public BlockDTO addBlock(@RequestBody BlockDTO blockDTO) {
+    public BlockDTO createBlock(@RequestBody BlockDTO blockDTO) {
 
 //        Convert blockDTO to block before sending it to the service layer.
         Block block = mapper.DTOtoBlock(blockDTO);

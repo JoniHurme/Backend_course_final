@@ -11,6 +11,7 @@ import org.backend.loppu.Repository.BlockRepo;
 import org.backend.loppu.Repository.TemperatureRepo;
 import org.springframework.stereotype.Service;
 
+import java.time.LocalDateTime;
 import java.util.ArrayList;
 import java.util.List;
 
@@ -89,6 +90,15 @@ public class AnturiService {
         List<Temperature> temperatureList = temperatureRepo.findByAnturi_IdOrderByTimeStampDesc(anturi.getId());
 
         return mapper.anturiWithTempListDTO(anturi, block, temperatureList.stream().limit(10).toList());
+    }
+
+    public AnturiWithTempListDTO getAnturiTempsRange(Long id, LocalDateTime start, LocalDateTime end) {
+
+        Anturi anturi = getAnturiById(id);
+        Block block = blockRepo.findByAnturiList_id(anturi.getId());
+        List<Temperature> temperatureList = temperatureRepo.findAllByAnturi_IdAndTimeStampBetween(id, start, end);
+
+        return mapper.anturiWithTempListDTO(anturi, block, temperatureList.stream().toList());
     }
 
 }

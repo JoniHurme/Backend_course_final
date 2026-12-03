@@ -8,6 +8,7 @@ import org.backend.loppu.Model.DTO.AnturiDTO;
 import org.backend.loppu.Service.AnturiService;
 import org.springframework.web.bind.annotation.*;
 
+import java.time.LocalDateTime;
 import java.util.List;
 
 @RestController
@@ -58,5 +59,11 @@ public class AnturiController {
         return anturiService.getAnturiTemps(id);
     }
 
+
+
+    @GetMapping("/{id}/range")
+    public AnturiWithTempListDTO getTempsRange(@PathVariable Long id, @RequestParam LocalDateTime start, @RequestParam LocalDateTime end) {
+        return anturiService.getAnturiTempsRange(id, start, end );
+    }
 
 }

@@ -17,7 +17,7 @@ public class Temperature {
 
     private Anturi anturi;
 
-    private int temperature;
+    private float temperature;
     private LocalDateTime timeStamp;
 
     public Long getId() {
@@ -28,11 +28,11 @@ public class Temperature {
         this.id = id;
     }
 
-    public int getTemperature() {
+    public float getTemperature() {
         return temperature;
     }
 
-    public void setTemperature(int temperature) {
+    public void setTemperature(float temperature) {
         this.temperature = temperature;
     }
 

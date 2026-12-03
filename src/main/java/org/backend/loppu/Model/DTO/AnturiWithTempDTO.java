@@ -6,11 +6,11 @@ public class AnturiWithTempDTO {
 
     private String name;
     private Boolean status;
-    private int temperature;
+    private float temperature;
     private LocalDateTime timeStamp;
 
 
-    public AnturiWithTempDTO(String name, Boolean status, int temperature, LocalDateTime timeStamp) {
+    public AnturiWithTempDTO(String name, Boolean status, float temperature, LocalDateTime timeStamp) {
         this.name = name;
         this.status = status;
         this.temperature = temperature;
@@ -33,7 +33,7 @@ public class AnturiWithTempDTO {
         this.status = status;
     }
 
-    public int getTemperature() {
+    public float getTemperature() {
         return temperature;
     }
 

@@ -6,10 +6,10 @@ import java.time.LocalDateTime;
 public class TemperatureDTO {
     private Long id;
     private Long anturiID;
-    private int temperature;
+    private float temperature;
     private LocalDateTime timeStamp;
 
-    public TemperatureDTO(Long anturiID, int temperature, LocalDateTime timeStamp, Long id) {
+    public TemperatureDTO(Long anturiID, float temperature, LocalDateTime timeStamp, Long id) {
         this.id = id;
         this.anturiID = anturiID;
         this.temperature = temperature;
@@ -28,11 +28,11 @@ public class TemperatureDTO {
         this.anturiID = anturiID;
     }
 
-    public int getTemperature() {
+    public float getTemperature() {
         return temperature;
     }
 
-    public void setTemperature(int temperature) {
+    public void setTemperature(float temperature) {
         this.temperature = temperature;
     }
 

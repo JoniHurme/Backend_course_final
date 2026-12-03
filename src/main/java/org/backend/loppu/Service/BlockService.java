@@ -32,7 +32,15 @@ public class BlockService {
         return blockRepo.findById(id).orElseThrow(() -> new IllegalArgumentException("Lohkoa ei ole " + id));
     }
 
+    @Transactional
     public Block createBlock(Block block) {
+        blockRepo.save(block);
+
+        Anturi anturi = new Anturi();
+        anturi.setName("anturi");
+
+        block.getAnturiList().add(anturiService.addNewAnturi(anturi));
+
         return blockRepo.save(block);
     }
 

@@ -25,7 +25,7 @@ public class AnturiController {
     }
 
     @GetMapping
-    public List<Anturi> GetAll() {
+    public List<AnturiDTO> GetAll() {
         return anturiService.findAll();
     }
 

@@ -1,6 +1,7 @@
 package org.backend.loppu.Controller;
 
 import org.backend.loppu.Mapper.Mapper;
+import org.backend.loppu.Model.DTO.AnturiDTO;
 import org.backend.loppu.Model.DTO.AnturiWithTempDTO;
 import org.backend.loppu.Model.Entity.Block;
 import org.backend.loppu.Model.DTO.BlockDTO;
@@ -36,6 +37,12 @@ public class BlockController {
         Block saved = blockService.createBlock(block);
 
         return mapper.blockToDTO(saved);
+    }
+
+    @PostMapping("/{id}/create/anturi")
+    public BlockDTO createAnturi(@PathVariable Long id, @RequestBody AnturiDTO anturiDTO) {
+
+        return mapper.blockToDTO(blockService.createAnturi(id, mapper.DTOtoAnturi(anturiDTO)));
     }
 
     @PostMapping("/{id}/add/anturi")

@@ -1,6 +1,7 @@
 package org.backend.loppu.Service;
 
 import org.backend.loppu.Mapper.Mapper;
+import org.backend.loppu.Model.DTO.AnturiDTO;
 import org.backend.loppu.Model.DTO.AnturiWithTempDTO;
 import org.backend.loppu.Model.DTO.AnturiWithTempListDTO;
 import org.backend.loppu.Model.Entity.Anturi;
@@ -40,8 +41,18 @@ public class AnturiService {
 
 
 //    GET
-    public List<Anturi> findAll() {
-        return new ArrayList<>(anturiRepo.findAll());
+    public List<AnturiDTO> findAll() {
+
+        List<Anturi> anturiList = anturiRepo.findAll();
+        List<AnturiDTO> anturiDTOList = new ArrayList<>();
+
+        for (Anturi anturi : anturiList) {
+
+            Block block = blockRepo.findByAnturiList_id(anturi.getId());
+            anturiDTOList.add(mapper.anturiToDTO(anturi, block));
+        }
+
+        return anturiDTOList;
     }
 
 

@@ -3,6 +3,7 @@ package org.backend.loppu.Controller;
 import org.backend.loppu.Model.DTO.StatusChangeDTO;
 import org.backend.loppu.Service.AnturiStatusChangeService;
 import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 
@@ -18,9 +19,9 @@ public class AnturiStatusChangeController {
         this.anturiStatusChangeService = anturiStatusChangeService;
     }
 
-    @GetMapping
-    public List<StatusChangeDTO> getLogs() {
-        return anturiStatusChangeService.getStatusChanges();
+    @GetMapping("/{id}")
+    public List<StatusChangeDTO> getLogs(@PathVariable Long id) {
+        return anturiStatusChangeService.getStatusChanges(id);
     }
 
 

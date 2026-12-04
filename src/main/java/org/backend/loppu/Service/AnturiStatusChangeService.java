@@ -21,8 +21,8 @@ public class AnturiStatusChangeService {
         this.mapper = mapper;
     }
 
-    public List<StatusChangeDTO> getStatusChanges() {
-        return anturiStatusChangeRepo.findAll().stream().map(mapper::statusChangeDTO).toList();
+    public List<StatusChangeDTO> getStatusChanges(Long anturi_id) {
+        return anturiStatusChangeRepo.findAllByAnturi_Id(anturi_id).stream().map(mapper::statusChangeDTO).toList();
     }
 
     public AnturiStatusChange logStatusChange(Anturi anturi) {

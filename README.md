@@ -14,7 +14,7 @@ The basic endpoint for anturis is `/api/anturit`. Sending a GET request to it re
 #### GET
 To get all anturi with a specific status send a GET request to `/{status}` where the `{status}` is either true or false depending on what you want.
 
-To get 10 latest temperature records from a specific anturi the endpoint is `/{id}/temperatures` where the id is the anturi id you want the records from. To get the latest temperature record is `/{id}/temp`. Both come with the timestamp of the temperature record.
+To get 10 latest temperature records from a specific anturi the endpoint is `/{id}/temperatures` where the id is the anturi id you want the records from. 
 
 To get all temperature records from a specifi anturi you need to send a GET request to `/{id}/range`. This is by far the trickiest endpoint. The is once again the id of the anturi you want to pull data from. It has two query parameters start date and the end date. Both dates are in the following format: `YYYY-MM-DDTHH:MM:SE:MS`. So first it is year, month, date and after the `T` it is hours, minutes, seconds and milliseconds. Milliseconds can be left out if you so choose but the other fields must be included.
 
@@ -27,7 +27,7 @@ To flip the status of one anturi you need to send a POST request to `/{id}/statu
 
 ## Blocks endpoint
 ### `/api/blocks`
-The basic endpoint for blocks is `/api/blocks` and sending a GET request to it should return all blocks with their anturis. A POST request creates a new block. To create a new block you need to include a JSON body in request like this: `{"name": "{BLOCKNAME}}"` where BLOCKNAME is the block name you want.
+The basic endpoint for blocks is `/api/blocks`. A POST request creates a new block. To create a new block you need to include a JSON body in the request like this: `{"name": "{BLOCKNAME}}"` where BLOCKNAME is the block name you want.
 
 #### GET
 To list all anturis with their latest temperature readings from specific block you need to post a GET request to `{id}/anturit` where the id is the id of the block you want the data from.

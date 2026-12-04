@@ -1,0 +1,10 @@
+services:
+  backend:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: Backend_Course_Final
+    ports:
+      - "8080:8080"
+    command: mvn spring-boot:run
+

@@ -40,10 +40,10 @@ public class AnturiController {
         return anturiService.updateAnturiStatus(id);
     }
 
-    @GetMapping("/{id}/temp")
-    public AnturiWithTempDTO getAnturiTemp(@PathVariable Long id) {
-        return anturiService.getAnturiTemp(id);
-    }
+//    @GetMapping("/{id}/temp")
+//    public AnturiWithTempDTO getAnturiTemp(@PathVariable Long id) {
+//        return anturiService.getAnturiTemp(id);
+//    }
 
     @GetMapping("/{id}/temperatures")
     public AnturiWithTempListDTO getAnturiTempList(@PathVariable Long id) {

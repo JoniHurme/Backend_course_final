@@ -30,11 +30,11 @@ public class TemperatureController {
 
     }
 
-    @GetMapping
-    public List<TemperatureDTO> getTemps() {
-
-        return temperatureService.getTemps().stream().map(mapper::tempToDTO).toList();
-    }
+//    @GetMapping
+//    public List<TemperatureDTO> getTemps() {
+//
+//        return temperatureService.getTemps().stream().map(mapper::tempToDTO).toList();
+//    }
 
     @DeleteMapping("/{id}")
     public void deleteRecord(@PathVariable Long id) {

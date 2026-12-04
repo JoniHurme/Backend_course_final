@@ -22,11 +22,11 @@ public class BlockController {
         this.mapper = mapper;
     }
 
-    @GetMapping
-    public List<BlockDTO> getAllBlocks() {
-
-        return blockService.getAllBlocks().stream().map(mapper::blockToDTO).toList();
-    }
+//    @GetMapping
+//    public List<BlockDTO> getAllBlocks() {
+//
+//        return blockService.getAllBlocks().stream().map(mapper::blockToDTO).toList();
+//    }
 
     @PostMapping
     public BlockDTO createBlock(@RequestBody BlockDTO blockDTO) {

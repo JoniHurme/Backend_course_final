@@ -3,6 +3,8 @@
 
 This is the final assignment on a Backend course. The backend is build on Java Spring and the database is SQLite. To run this application for yourself you will need docker or podman. Download the repo to your machine and run `docker compose up` or `podman compose up` and the project should spin up on port 8080. If it is not available you can change the wanted port in docker-compose.yaml.
 
+From raportti.md you can find a report of this assignment. It includes some thoughts and technology choices. It is written in Finnish.
+
 
 # Usage
 After you have the backend running you can poke the endpoints with whichever method you like. Be it curl in terminal or postman or something else. The endpoints and their requirements are listed below.
